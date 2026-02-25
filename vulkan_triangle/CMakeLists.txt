@@ -19,5 +19,11 @@ set(SRC
 )
 
 add_executable(${PROJECT_NAME} ${SRC})
+target_include_directories(${PROJECT_NAME} PRIVATE ${SDL2_INCLUDE_DIRS})
 target_link_libraries(${PROJECT_NAME} PRIVATE Vulkan::Vulkan ${SDL2_LIBRARIES})
 add_dependencies(${PROJECT_NAME} shaders)
+
+# Copy dll in directory near program
+if(WIN32)
+    configure_file("${SDL2_BINDIR}/SDL2.dll" ${CMAKE_CURRENT_BINARY_DIR} COPYONLY)
+endif()
